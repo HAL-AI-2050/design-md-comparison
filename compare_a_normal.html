@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova X1 | Prism Tech</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    color: #333;
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px 60px;
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: #7ec8e3;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .hero p.tagline {
+    font-size: 20px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 12px;
+  }
+  .hero p.price {
+    font-size: 28px;
+    font-weight: 700;
+    color: #7ec8e3;
+    margin-bottom: 32px;
+  }
+  .hero-phone {
+    width: 220px;
+    height: 440px;
+    background: linear-gradient(180deg, #2a2a4a 0%, #1a1a3a 100%);
+    border-radius: 32px;
+    border: 3px solid rgba(255,255,255,0.2);
+    margin: 0 auto 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .hero-phone::before {
+    content: "Nova X1";
+    font-size: 22px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 2px;
+  }
+  .hero-phone::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 24px;
+    background: #111;
+    border-radius: 12px;
+  }
+  .cta-btn {
+    display: inline-block;
+    background: #e94560;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 16px 48px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .cta-btn:hover { background: #d63a52; }
+
+  /* Features */
+  .features {
+    padding: 80px 20px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .features h2 {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 48px;
+    color: #1a1a2e;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 32px;
+  }
+  .feature-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .feature-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #e94560, #0f3460);
+    border-radius: 16px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+  .feature-card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #1a1a2e;
+  }
+  .feature-card p {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.7;
+  }
+
+  /* Specs */
+  .specs {
+    background: #f8f9fa;
+    padding: 80px 20px;
+  }
+  .specs h2 {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 48px;
+    color: #1a1a2e;
+  }
+  .specs-table {
+    max-width: 640px;
+    margin: 0 auto;
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .specs-table tr {
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .specs-table th {
+    text-align: left;
+    padding: 16px 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a2e;
+    width: 40%;
+  }
+  .specs-table td {
+    padding: 16px 12px;
+    font-size: 15px;
+    color: #555;
+  }
+
+  /* CTA Section */
+  .cta-section {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+    color: #fff;
+  }
+  .cta-section h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .cta-section p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 32px;
+  }
+  .cta-btn-light {
+    display: inline-block;
+    background: #fff;
+    color: #1a1a2e;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 16px 48px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .cta-btn-light:hover { opacity: 0.9; }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 13px;
+    color: #999;
+    background: #1a1a2e;
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <span class="hero-badge">NEW RELEASE</span>
+  <div class="hero-phone"></div>
+  <h1>Nova X1</h1>
+  <p class="tagline">すべてを、この一台で。</p>
+  <p class="price">¥89,800<span style="font-size:14px;font-weight:400;color:rgba(255,255,255,0.6)">（税込）</span></p>
+  <a href="#" class="cta-btn">今すぐ購入</a>
+</section>
+
+<section class="features">
+  <h2>3つの革新</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">📷</div>
+      <h3>AIカメラ</h3>
+      <p>被写体を自動認識し、最適な設定で撮影。暗所でもノイズの少ないクリアな写真を実現します。</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔋</div>
+      <h3>5,000mAhバッテリー</h3>
+      <p>朝から夜まで充電を気にせず使える大容量バッテリー。30分で50%まで急速充電にも対応。</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📱</div>
+      <h3>6.7インチ有機EL</h3>
+      <p>鮮やかな色彩と深い黒を表現する有機ELディスプレイ。120Hzのなめらかな表示で快適な操作感。</p>
+    </div>
+  </div>
+</section>
+
+<section class="specs">
+  <h2>スペック</h2>
+  <table class="specs-table">
+    <tr><th>ディスプレイ</th><td>6.7インチ 有機EL / 120Hz</td></tr>
+    <tr><th>プロセッサ</th><td>Prism P1 チップ</td></tr>
+    <tr><th>メモリ</th><td>12GB RAM</td></tr>
+    <tr><th>ストレージ</th><td>256GB / 512GB</td></tr>
+    <tr><th>カメラ</th><td>メイン 108MP + 超広角 12MP + 望遠 8MP</td></tr>
+    <tr><th>バッテリー</th><td>5,000mAh / 65W急速充電</td></tr>
+    <tr><th>防水・防塵</th><td>IP68</td></tr>
+    <tr><th>OS</th><td>PrismOS 3.0（Android 15ベース）</td></tr>
+    <tr><th>サイズ</th><td>162.5 × 75.2 × 8.1mm</td></tr>
+    <tr><th>重量</th><td>189g</td></tr>
+  </table>
+</section>
+
+<section class="cta-section">
+  <h2>Nova X1を手に入れよう</h2>
+  <p>送料無料・14日間返品無料</p>
+  <a href="#" class="cta-btn-light">購入ページへ</a>
+</section>
+
+<footer>
+  &copy; 2026 Prism Tech Inc. All rights reserved.
+</footer>
+
+</body>
+</html>

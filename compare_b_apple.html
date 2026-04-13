@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova X1 | Prism Tech</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* === Apple Japan DESIGN.md 準拠 === */
+  :root {
+    --color-text-primary: #1d1d1f;
+    --color-text-on-dark: #f5f5f7;
+    --color-text-secondary: rgba(0,0,0,0.56);
+    --color-bg: #fff;
+    --color-bg-section: #f5f5f7;
+    --color-hero-bg: #000;
+    --color-apple-blue: #0071e3;
+    --color-link-blue: #0066cc;
+    --color-bright-blue: #2997ff;
+    --color-glyph-secondary: #6e6e73;
+    --content-max-width: 1260px;
+    --hero-max-width: 1680px;
+
+    --font-text: "SF Pro JP", "SF Pro Text", "SF Pro Icons",
+      "Hiragino Kaku Gothic Pro", "ヒラギノ角ゴ Pro W3",
+      メイリオ, Meiryo, "ＭＳ Ｐゴシック",
+      "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-display: "SF Pro JP", "SF Pro Display", "SF Pro Icons",
+      "Hiragino Kaku Gothic Pro", "ヒラギノ角ゴ Pro W3",
+      メイリオ, Meiryo, "ＭＳ Ｐゴシック",
+      "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-text);
+    color: var(--color-text-primary);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.47;
+    letter-spacing: -0.357px;
+    background: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Nav — すりガラス */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 44px;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-inner {
+    max-width: var(--content-max-width);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+  }
+  .nav-brand {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-text-on-dark);
+    text-decoration: none;
+    letter-spacing: normal;
+  }
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--color-text-on-dark);
+    text-decoration: none;
+    line-height: 1.0;
+    letter-spacing: normal;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta {
+    background: var(--color-apple-blue);
+    color: #fff !important;
+    border-radius: 980px;
+    padding: 4px 14px;
+    font-size: 12px;
+    opacity: 1 !important;
+  }
+
+  /* Hero — ダークセクション */
+  .hero {
+    background: var(--color-hero-bg);
+    color: var(--color-text-on-dark);
+    text-align: center;
+    padding: 140px 24px 80px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-width: var(--hero-max-width);
+    margin: 0 auto;
+  }
+  .hero-product-name {
+    font-family: var(--font-display);
+    font-size: 80px;
+    font-weight: 600;
+    line-height: 1.09;
+    letter-spacing: normal;
+    margin-bottom: 12px;
+  }
+  .hero-tagline {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.14;
+    letter-spacing: 0.196px;
+    color: var(--color-text-on-dark);
+    margin-bottom: 8px;
+  }
+  .hero-price {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-text-on-dark);
+    margin-bottom: 20px;
+  }
+  .hero-price span {
+    font-weight: 400;
+    color: var(--color-glyph-secondary);
+  }
+  .hero-links {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    margin-bottom: 48px;
+  }
+  .hero-links a {
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.24;
+    letter-spacing: 0.231px;
+    text-decoration: none;
+  }
+  .hero-links a.link-blue {
+    color: var(--color-bright-blue);
+  }
+  .hero-links a.link-blue::after {
+    content: " >";
+  }
+
+  /* Phone mockup */
+  .hero-phone {
+    width: 240px;
+    height: 480px;
+    background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+    border-radius: 40px;
+    border: 2.5px solid rgba(255,255,255,0.12);
+    margin: 0 auto 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .hero-phone::before {
+    content: "Nova X1";
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 3px;
+  }
+  .hero-phone::after {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 28px;
+    background: #000;
+    border-radius: 14px;
+  }
+
+  /* Pill CTA Button */
+  .btn-primary {
+    display: inline-block;
+    background: var(--color-apple-blue);
+    color: #fff;
+    font-family: var(--font-text);
+    font-size: 17px;
+    font-weight: 400;
+    padding: 8px 22px;
+    border-radius: 980px;
+    text-decoration: none;
+    letter-spacing: normal;
+    transition: background 0.3s;
+  }
+  .btn-primary:hover { background: #0077ED; }
+
+  .btn-outline {
+    display: inline-block;
+    background: transparent;
+    color: var(--color-apple-blue);
+    font-family: var(--font-text);
+    font-size: 17px;
+    font-weight: 400;
+    padding: 8px 22px;
+    border-radius: 980px;
+    border: 1px solid var(--color-apple-blue);
+    text-decoration: none;
+    letter-spacing: normal;
+    transition: background 0.3s, color 0.3s;
+  }
+  .btn-outline:hover { background: var(--color-apple-blue); color: #fff; }
+
+  /* Feature sections — Apple 交互レイアウト */
+  .section-light {
+    background: var(--color-bg);
+    padding: 100px 24px;
+    text-align: center;
+  }
+  .section-gray {
+    background: var(--color-bg-section);
+    padding: 100px 24px;
+    text-align: center;
+  }
+  .section-dark {
+    background: var(--color-hero-bg);
+    color: var(--color-text-on-dark);
+    padding: 100px 24px;
+    text-align: center;
+  }
+  .section-inner {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+  }
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.10;
+    letter-spacing: normal;
+    margin-bottom: 16px;
+  }
+  .section-subheading {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.24;
+    letter-spacing: 0.231px;
+    color: var(--color-glyph-secondary);
+    margin-bottom: 48px;
+  }
+  .section-dark .section-subheading {
+    color: rgba(255,255,255,0.56);
+  }
+
+  /* Feature tiles */
+  .feature-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+  }
+  .feature-tile {
+    background: var(--color-bg-section);
+    border-radius: 20px;
+    padding: 56px 40px 48px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .section-dark .feature-tile {
+    background: #1d1d1f;
+  }
+  .feature-tile-icon {
+    font-size: 48px;
+    margin-bottom: 24px;
+  }
+  .feature-tile h3 {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: 0.196px;
+    margin-bottom: 12px;
+  }
+  .feature-tile p {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.47;
+    letter-spacing: -0.357px;
+    color: var(--color-glyph-secondary);
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  .section-dark .feature-tile p {
+    color: rgba(255,255,255,0.56);
+  }
+
+  /* Specs */
+  .specs-table {
+    max-width: 680px;
+    margin: 0 auto;
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  .specs-table tr {
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+  .section-dark .specs-table tr {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .specs-table th {
+    padding: 14px 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.42;
+    letter-spacing: normal;
+    width: 35%;
+    vertical-align: top;
+  }
+  .specs-table td {
+    padding: 14px 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.42;
+    letter-spacing: normal;
+    color: var(--color-glyph-secondary);
+  }
+  .section-dark .specs-table td {
+    color: rgba(255,255,255,0.56);
+  }
+
+  /* CTA bottom */
+  .cta-bottom {
+    text-align: center;
+    padding: 100px 24px;
+    background: var(--color-bg);
+  }
+  .cta-bottom .section-heading {
+    margin-bottom: 8px;
+  }
+  .cta-bottom .hero-price {
+    color: var(--color-text-primary);
+    margin-bottom: 24px;
+  }
+  .cta-bottom .hero-price span {
+    color: var(--color-glyph-secondary);
+  }
+  .cta-bottom-links {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding: 16px 24px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.42;
+    letter-spacing: normal;
+    color: var(--color-glyph-secondary);
+  }
+
+  /* Responsive */
+  @media (max-width: 833px) {
+    .hero-product-name { font-size: 48px; }
+    .hero-tagline { font-size: 21px; }
+    .section-heading { font-size: 28px; }
+    .feature-tiles { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav: すりガラス効果 -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">Prism Tech</a>
+    <ul class="nav-links">
+      <li><a href="#">Nova X1</a></li>
+      <li><a href="#">スペック</a></li>
+      <li><a href="#" class="nav-cta">購入する</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero: 黒背景、大タイポグラフィ -->
+<section class="hero" style="max-width:100%">
+  <div class="hero-phone"></div>
+  <h1 class="hero-product-name">Nova X1</h1>
+  <p class="hero-tagline">すべてを、この一台で。</p>
+  <p class="hero-price">¥89,800 <span>（税込）</span></p>
+  <div class="hero-links">
+    <a href="#" class="btn-primary">購入する</a>
+    <a href="#features" class="link-blue">詳しく見る ></a>
+  </div>
+</section>
+
+<!-- Features: 交互セクション -->
+<section id="features" class="section-light">
+  <div class="section-inner">
+    <h2 class="section-heading">プロのためのカメラ。</h2>
+    <p class="section-subheading">AIが最適な瞬間を、最適な設定で捉える。</p>
+    <div class="feature-tiles">
+      <div class="feature-tile">
+        <div class="feature-tile-icon">📷</div>
+        <h3>AIカメラ</h3>
+        <p>被写体を自動認識し、最適な設定で撮影。暗所でもノイズの少ないクリアな写真を実現します。</p>
+      </div>
+      <div class="feature-tile">
+        <div class="feature-tile-icon">🔋</div>
+        <h3>5,000mAhバッテリー</h3>
+        <p>朝から夜まで充電を気にせず使える大容量バッテリー。30分で50%まで急速充電にも対応。</p>
+      </div>
+      <div class="feature-tile">
+        <div class="feature-tile-icon">📱</div>
+        <h3>6.7インチ有機EL</h3>
+        <p>鮮やかな色彩と深い黒を表現する有機ELディスプレイ。120Hzのなめらかな表示で快適な操作感。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Specs: ダークセクション -->
+<section class="section-dark">
+  <div class="section-inner">
+    <h2 class="section-heading">技術仕様</h2>
+    <p class="section-subheading">すべてのスペックを確認する。</p>
+    <table class="specs-table">
+      <tr><th>ディスプレイ</th><td>6.7インチ 有機EL / 120Hz</td></tr>
+      <tr><th>プロセッサ</th><td>Prism P1 チップ</td></tr>
+      <tr><th>メモリ</th><td>12GB RAM</td></tr>
+      <tr><th>ストレージ</th><td>256GB / 512GB</td></tr>
+      <tr><th>カメラ</th><td>メイン 108MP + 超広角 12MP + 望遠 8MP</td></tr>
+      <tr><th>バッテリー</th><td>5,000mAh / 65W急速充電</td></tr>
+      <tr><th>防水・防塵</th><td>IP68</td></tr>
+      <tr><th>OS</th><td>PrismOS 3.0（Android 15ベース）</td></tr>
+      <tr><th>サイズ</th><td>162.5 × 75.2 × 8.1mm</td></tr>
+      <tr><th>重量</th><td>189g</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- Bottom CTA -->
+<section class="cta-bottom">
+  <h2 class="section-heading">Nova X1を購入する</h2>
+  <p class="hero-price">¥89,800 <span>（税込）</span></p>
+  <div class="cta-bottom-links">
+    <a href="#" class="btn-primary">購入する</a>
+    <a href="#" class="btn-outline">詳しく見る</a>
+  </div>
+</section>
+
+<footer>
+  Copyright &copy; 2026 Prism Tech Inc. All rights reserved.
+</footer>
+
+</body>
+</html>

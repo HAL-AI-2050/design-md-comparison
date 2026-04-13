@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DESIGN.md 効果比較 — Nova X1 LP</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    background: #f0f0f0;
+    color: #333;
+  }
+  .header {
+    background: #1a1a1a;
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .header p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    flex-wrap: wrap;
+  }
+  .controls button {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 20px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .controls button.active {
+    border-color: #1a1a1a;
+    color: #1a1a1a;
+    background: #f5f5f5;
+  }
+  .controls button:hover { border-color: #999; }
+
+  /* 比較ビュー */
+  .compare-view {
+    display: flex;
+    gap: 0;
+    height: calc(100vh - 130px);
+  }
+  .compare-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid #ccc;
+    min-width: 0;
+  }
+  .compare-panel:last-child { border-right: none; }
+
+  .panel-label {
+    background: #fff;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    flex-shrink: 0;
+  }
+  .panel-label .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-left: 6px;
+  }
+  .tag-none { background: #eee; color: #888; }
+  .tag-apple { background: #000; color: #fff; }
+  .tag-mercari { background: #ff333f; color: #fff; }
+
+  .panel-details {
+    font-size: 11px;
+    color: #888;
+    margin-top: 4px;
+    font-weight: 400;
+  }
+
+  .compare-panel iframe {
+    flex: 1;
+    width: 100%;
+    border: none;
+    background: #fff;
+  }
+
+  /* 単体表示モード */
+  .single-view {
+    height: calc(100vh - 130px);
+    display: none;
+  }
+  .single-view iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  .single-view .panel-label {
+    background: #fff;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+  }
+
+  /* Checklist */
+  .checklist {
+    background: #fff;
+    padding: 16px 24px;
+    border-top: 1px solid #ddd;
+  }
+  .checklist h3 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #555;
+  }
+  .checklist ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    list-style: none;
+    font-size: 12px;
+    color: #666;
+  }
+  .checklist li::before {
+    content: "[ ] ";
+    font-family: monospace;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>DESIGN.md 効果比較</h1>
+  <p>架空スマホ「Nova X1」LP — 同一コンテンツ・3パターン生成</p>
+</div>
+
+<div class="controls">
+  <button class="active" onclick="showView('all')">3列比較</button>
+  <button onclick="showView('a')">A: ノーマル のみ</button>
+  <button onclick="showView('b')">B: Apple JP のみ</button>
+  <button onclick="showView('c')">C: メルカリ のみ</button>
+</div>
+
+<!-- 3列比較 -->
+<div class="compare-view" id="view-all">
+  <div class="compare-panel">
+    <div class="panel-label">
+      A: ノーマル <span class="tag tag-none">DESIGN.md なし</span>
+      <div class="panel-details">デフォルト生成・指示内容のみ</div>
+    </div>
+    <iframe src="compare_a_normal.html"></iframe>
+  </div>
+  <div class="compare-panel">
+    <div class="panel-label">
+      B: Apple Japan <span class="tag tag-apple">DESIGN.md 適用</span>
+      <div class="panel-details">色: #1d1d1f / #0071e3 / ピル型ボタン / SF Pro JP / letter-spacing: -0.357px</div>
+    </div>
+    <iframe src="compare_b_apple.html"></iframe>
+  </div>
+  <div class="compare-panel">
+    <div class="panel-label">
+      C: メルカリ <span class="tag tag-mercari">DESIGN.md 適用</span>
+      <div class="panel-details">色: #333 / #ff333f / 4px角丸 / 15px body / line-height: 1.4統一</div>
+    </div>
+    <iframe src="compare_c_mercari.html"></iframe>
+  </div>
+</div>
+
+<!-- 単体表示 -->
+<div class="single-view" id="view-a">
+  <div class="panel-label">A: ノーマル <span class="tag tag-none">DESIGN.md なし</span></div>
+  <iframe src="compare_a_normal.html"></iframe>
+</div>
+<div class="single-view" id="view-b">
+  <div class="panel-label">B: Apple Japan <span class="tag tag-apple">DESIGN.md 適用</span></div>
+  <iframe src="compare_b_apple.html"></iframe>
+</div>
+<div class="single-view" id="view-c">
+  <div class="panel-label">C: メルカリ <span class="tag tag-mercari">DESIGN.md 適用</span></div>
+  <iframe src="compare_c_mercari.html"></iframe>
+</div>
+
+<div class="checklist">
+  <h3>検証ポイント</h3>
+  <ul>
+    <li>ビジュアルの一貫性（色・フォント・余白）</li>
+    <li>CTAの説得力（ボタン色・形状・配置）</li>
+    <li>タイポグラフィ（サイズ・行間・文字間隔）</li>
+    <li>全体の印象（ブランドらしさ・プロ感）</li>
+  </ul>
+</div>
+
+<script>
+function showView(mode) {
+  document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+
+  document.getElementById('view-all').style.display = mode === 'all' ? 'flex' : 'none';
+  document.getElementById('view-a').style.display = mode === 'a' ? 'block' : 'none';
+  document.getElementById('view-b').style.display = mode === 'b' ? 'block' : 'none';
+  document.getElementById('view-c').style.display = mode === 'c' ? 'block' : 'none';
+}
+</script>
+
+</body>
+</html>
